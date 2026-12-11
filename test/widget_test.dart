@@ -6,25 +6,23 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:benin_market/main.dart';
+import 'package:benin_market/models/movie_model.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('MovieModel lit les noms de champs renvoyés par TMDB', () {
+    final movie = MovieModel.fromMap({
+      'id': 42,
+      'title': 'Film test',
+      'overview': 'Résumé',
+      'poster_path': '/poster.jpg',
+      'backdrop_path': '/backdrop.jpg',
+      'release_date': '2026-01-01',
+      'vote_average': 7.5,
+      'vote_count': 12,
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(movie.id, 42);
+    expect(movie.posterPath, '/poster.jpg');
+    expect(movie.voteAverage, 7.5);
   });
 }
